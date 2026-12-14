@@ -1,5 +1,7 @@
 # Flight Plan prototype
 
+**Live prototype:** https://anniapavli.github.io/flight-plan-prototype-v1/
+
 A browser prototype with two parts:
 
 - **Physical exhibition:** the tree, information arch and chimney, two bird inspections, four puzzles (Match the Food, Guide the Beetle, Which Chimney Is a Home?, Pull for Insects), fact cards and a QR transition.
