@@ -1,0 +1,15 @@
+{
+  "name": "flight-plan-mechanics-greybox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build-dist.mjs",
+    "serve:dist": "node scripts/serve-dist.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

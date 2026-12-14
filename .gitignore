@@ -1,0 +1,42 @@
+# Allow-list: only the website, its build/test scripts and the Pages workflow are published.
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/index.html
+!/package.json
+!/src/
+!/tests/
+!/scripts/
+!/artwork/
+!/design-system/
+
+# Temporary QA scripts
+/scripts/audit*.cjs
+/scripts/refinement.cjs
+
+# Design-system docs and previews: the app uses only tokens, the CSS bundle and assets
+/design-system/*
+!/design-system/tokens.css
+!/design-system/components/
+/design-system/components/*
+!/design-system/components/bundle.css
+!/design-system/assets/
+
+# Supplied artwork the app does not use (original halves superseded by aligned-food-pieces, alternates)
+/artwork/B02_F0?_*-left-master.png
+/artwork/B02_F0?_*-right-master.png
+/artwork/aligned-food-preview.jpg
+/artwork/B06_W03_woodpecker-on-trunk.png
+/artwork/B06_W04_woodpecker-in-cavity.png
+/artwork/Red-Headed Woodpecker Clinging Pose-6.png
+/artwork/Chimney Swift in Flight-4.png
+/artwork/Swift in Flight Sticker-1.png
+
+# Never publish
+.DS_Store
+node_modules/
+dist/
+*.zip
+*.tar.gz
+.env*

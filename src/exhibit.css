@@ -1,0 +1,372 @@
+/* Part 1 physical exhibition: flattened scene, hotspots and foreground close-ups.
+   Uses design-system tokens only. Scoped to the scene and .closeup sections so the
+   mobile mission styles are untouched. */
+
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+html.overlay-open,html.overlay-open body{overflow:hidden}
+
+/* ---------- Scene: the supplied image always covers the window ---------- */
+#scene{
+  position:fixed;inset:0;z-index:0;display:block;margin:0;border:0;min-height:0;
+  overflow:hidden;background:#8fd0f5;
+}
+.scene-art{
+  position:absolute;left:50%;top:50%;
+  width:max(100vw,calc(100vh * 1671 / 941));width:max(100vw,calc(100dvh * 1671 / 941));
+  aspect-ratio:1671/941;transform:translate(-50%,-50%);
+}
+.scene-image{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.hotspots{position:absolute;inset:0}
+#scene .hotspot{
+  position:absolute;margin:0;padding:0;border:0;border-radius:28px;
+  left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);
+  width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);
+  background:transparent;color:inherit;box-shadow:none;cursor:pointer;
+  touch-action:manipulation;filter:none;
+}
+@media(hover:hover) and (pointer:fine){
+  #scene .hotspot:hover{background:rgba(255,248,232,.16);box-shadow:inset 0 0 0 4px rgba(255,248,232,.92)}
+}
+#scene .hotspot:focus-visible{
+  outline:4px solid var(--bark);outline-offset:-4px;
+  box-shadow:inset 0 0 0 8px var(--cream);background:rgba(255,248,232,.14);
+}
+#scene .hotspot:active{background:rgba(255,248,232,.24)}
+.scene-hint{
+  position:fixed;left:50%;bottom:10px;transform:translateX(-50%);margin:0;
+  padding:7px 16px;border-radius:var(--radius-pill);background:var(--cream);color:var(--bark);
+  font:800 14px/1.2 var(--font-body);box-shadow:var(--ledge-sm);pointer-events:none;white-space:nowrap;
+}
+#scene.dimmed .scene-hint,html.overlay-open .scene-header{visibility:hidden}
+
+/* Opening a station: blur and darken the same mounted image. */
+#scene::after{content:"";position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none}
+#scene.dimmed::after{opacity:1}
+#scene.dimmed .scene-art{filter:blur(4px);scale:1.02}
+@media(prefers-reduced-motion:no-preference){
+  .scene-art{transition:filter .24s ease-out,scale .24s ease-out}
+  #scene::after{transition:opacity .24s ease-out}
+}
+
+.scene-header{position:fixed;top:0;right:0;z-index:3}
+.scene-header #visit-reset{
+  position:static;display:block;margin:12px;min-height:var(--tap-min);padding:10px 16px;
+  border:0;border-radius:var(--radius-pill);background:var(--cream);color:var(--bark);
+  font:400 16px/1 var(--font-display);box-shadow:var(--ledge-sm);
+}
+.scene-header #visit-reset:focus-visible{outline:3px solid var(--bark);outline-offset:3px;box-shadow:var(--ledge-sm)}
+
+/* Narrow or portrait screens: pan the full-height artwork sideways. */
+@media(max-aspect-ratio:5/4){
+  #scene{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+  .scene-art{position:relative;left:auto;top:auto;transform:none;height:100vh;height:100dvh;width:auto}
+}
+
+/* ---------- Close-up overlay panel ---------- */
+#food-match,#maze,#housing,#pull,#arch,#bird{max-width:none;margin:auto}
+.closeup{
+  position:fixed;z-index:10;inset:0;margin:auto;box-sizing:border-box;
+  width:min(1180px,calc(100vw - 32px));height:fit-content;
+  max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);
+  overflow:auto;overscroll-behavior:contain;
+  padding:16px clamp(16px,2.4vw,30px) 24px;
+  background:var(--cream);color:var(--bark);
+  border-radius:var(--radius-dialog);box-shadow:var(--ledge-dialog);
+  font:700 16px/1.42 var(--font-body);
+}
+#housing{width:min(1100px,calc(100vw - 32px))}
+#pull{width:min(1000px,calc(100vw - 32px))}
+#arch{width:min(1060px,calc(100vw - 32px));line-height:1.42}
+#bird{width:min(940px,calc(100vw - 32px))}
+@media(prefers-reduced-motion:no-preference){
+  .closeup:not([hidden]){animation:closeup-in .22s cubic-bezier(.2,.9,.3,1.12)}
+  @keyframes closeup-in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+}
+.closeup>nav{
+  position:sticky;top:-16px;z-index:5;display:flex;justify-content:space-between;gap:12px;
+  margin:0 0 10px;padding:4px 0 8px;background:var(--cream);
+}
+.closeup .eyebrow{margin:0 0 4px;font:800 12px/1.2 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ember-deep)}
+.closeup h1{margin:0 0 8px;font-family:var(--font-display);font-weight:400;line-height:1.05;color:var(--fp-accent,var(--bark))}
+.closeup h2{font-family:var(--font-display);font-weight:400;line-height:1.1;color:var(--bark)}
+.closeup .lead{margin:0 0 12px;color:var(--bark-soft)}
+.closeup p,.closeup li{font-weight:700}
+
+/* Buttons */
+.closeup button,#card-detail button{
+  font-family:var(--font-display);font-weight:400;font-size:18px;line-height:1.05;
+  min-height:var(--tap-min);border:0;border-radius:var(--radius-pill);padding:11px 20px;
+  background:var(--cream);color:var(--bark);box-shadow:inset 0 0 0 2px var(--sand),var(--ledge-sm);
+}
+.closeup button:focus-visible,#card-detail button:focus-visible{outline:3px solid var(--bark);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.closeup button:hover,#card-detail button:hover{background:var(--cream);filter:brightness(1.04)}}
+:is(#back,#maze-back,#housing-back,#pull-back,#arch-back,#bird-back,#close-card){
+  display:inline-flex;align-items:center;gap:6px;padding-left:12px;
+  background:var(--cream);color:var(--bark);box-shadow:inset 0 0 0 2px var(--sand),var(--ledge-sm);
+}
+.close-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+:is(#reset,#maze-reset,#housing-reset,#pull-reset,#find-cards,#bird-wings,#flip,[data-earned]){
+  background:var(--fp-accent,var(--ember));color:var(--white);border:0;
+  box-shadow:var(--fp-btn-ledge-sm,0 4px 0 var(--ember-deep));
+}
+:is(#reset,#maze-reset,#housing-reset,#pull-reset,#find-cards,#bird-wings,#flip,[data-earned]):enabled:active{transform:translateY(3px);box-shadow:none;filter:none}
+#arch,#card-detail{--fp-accent:var(--ember);--fp-btn-ledge-sm:0 4px 0 var(--ember-deep)}
+
+/* Feedback panels */
+.closeup :is(#feedback,#summary,#maze-status,#housing-summary,#pull-fact){
+  margin:10px 0;padding:12px 16px;border-radius:var(--radius-box);
+  background:var(--fp-tint,var(--blush));color:var(--bark);font-weight:800;min-height:0;
+}
+.closeup #pull-fact:empty{background:none;min-height:1.42em}
+.closeup :is(#maze-card,#pull-card){
+  margin:12px 0;padding:16px 18px;border-radius:var(--radius-card);
+  background:var(--cream);border:4px solid var(--fp-accent);box-shadow:var(--ledge-md);line-height:1.42;
+}
+.closeup :is(#maze-card,#pull-card) h2{margin:0 0 6px;font-size:22px;color:var(--fp-accent)}
+
+/* Two-column close-up layout */
+.station-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:clamp(16px,2.4vw,30px);align-items:start}
+.station-text h1{font-size:34px}
+@media(max-width:860px){.station-grid{grid-template-columns:1fr}}
+
+/* ---------- Food Match ---------- */
+.food-board{position:relative}
+.food-board>img{display:block;width:100%;user-select:none}
+#slots{position:absolute;inset:0}
+#slots .slot{
+  position:absolute;width:22%;aspect-ratio:1;top:43.43%;
+  display:grid;place-items:center;min-height:0;padding:0;border:0;border-radius:50%;background:none;
+}
+#slots .slot:nth-child(1){left:8.81%}
+#slots .slot:nth-child(2){left:38.54%}
+#slots .slot:nth-child(3){left:68.2%}
+#slots .slot.joined{background:none}
+#slots .shape.whole{position:absolute;inset:7%;width:auto;height:auto}
+#slots .shape.whole img{position:absolute;inset:0;width:100%;height:100%}
+#slots .name{
+  position:absolute;bottom:-6%;left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:var(--radius-pill);
+  background:var(--crimson);color:var(--white);font:400 17px/1.1 var(--font-display);box-shadow:var(--button-crimson-sm);
+}
+#food-match #puzzle{
+  --size:clamp(84px,8.4vw,116px);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;
+  margin:14px 0 0;padding:16px;border:0;border-radius:var(--radius-card);
+  background:var(--butter);box-shadow:inset 0 0 0 3px rgba(74,37,17,.12);
+}
+#puzzle .half{
+  position:relative;box-sizing:content-box;
+  width:calc(var(--size) / 2);height:var(--size);min-height:0;padding:8px;
+  border:0;background:var(--cream);box-shadow:var(--ledge-md);
+}
+#puzzle .half.left{border-radius:100% 10px 10px 100% / 50% 10px 10px 50%;padding-right:4px}
+#puzzle .half.right{border-radius:10px 100% 100% 10px / 10px 50% 50% 10px;padding-left:4px}
+#puzzle .shape{position:relative;display:block;width:calc(var(--size) / 2);height:var(--size);overflow:hidden;clip-path:none;transform:none}
+#puzzle .shape img{position:absolute;top:0;width:200%;height:100%;max-width:none}
+#puzzle .shape.left img{left:0}
+#puzzle .shape.right img{left:-100%}
+.closeup .shape::before,.closeup .shape::after{content:none}
+#puzzle .half[aria-pressed=true],#puzzle .half.over{background:var(--blush);box-shadow:0 0 0 4px var(--crimson),var(--ledge-md)}
+#puzzle .half[aria-pressed=true]::after{
+  content:"";position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;
+  background:var(--crimson) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;
+  box-shadow:0 0 0 3px var(--cream);
+}
+#puzzle .half.target{outline:3px dashed var(--crimson-deep);outline-offset:3px}
+#puzzle .half:focus-visible{outline:3px solid var(--bark);outline-offset:3px}
+#facts{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+#facts li{margin:0;padding:10px 14px;border-radius:var(--radius-row);background:var(--blush)}
+#facts strong{color:var(--crimson)}
+
+/* ---------- Maze ---------- */
+.maze-frame{position:relative}
+.maze-frame>img{display:block;width:100%;user-select:none}
+/* The board art has its painted path removed, so the playable grooves sit straight on the wood:
+   no fill, no edge. Movement follows the tested channel graph only. */
+.maze-inner{
+  position:absolute;left:4%;right:4.6%;top:28.5%;bottom:10.7%;
+  display:flex;align-items:center;justify-content:center;
+  background:none;
+}
+#maze #board{
+  position:relative;height:96%;width:auto;aspect-ratio:580/420;margin:0;
+  background:none;border-radius:0;box-shadow:none;
+}
+#maze #board svg{display:block;width:100%;height:100%}
+/* Carved groove, coloured from the supplied board's own painted groove:
+   light lower lip, dark cut edge, groove floor, and the shadow cast by the upper edge. */
+#maze #lip{stroke:#ffe6bb;stroke-width:58;transform:translateY(3px)}
+#maze #rim{stroke:#994801;stroke-width:54}
+#maze #wall-shade{stroke:#b5600e;stroke-width:48}
+#maze #floor{stroke:#d57e25;stroke-width:44;transform:translateY(4px)}
+#maze #origin{fill:#fff3dc;stroke:#994801;stroke-width:3}
+#maze #board span{
+  position:absolute;padding:2px 8px;border-radius:var(--radius-pill);
+  background:var(--cream);color:var(--bark);font:800 12px/1.15 var(--font-body);box-shadow:var(--ledge-sm);
+}
+#maze .start-label{left:1%;bottom:21%}
+#maze .nest-label{right:0;top:22%;max-width:none}
+/* Supplied foliage stays in front of the carved grooves; the beetle and labels stay above it. */
+.maze-frame>.maze-leaves{position:absolute;inset:0;width:100%;pointer-events:none;user-select:none;z-index:1}
+#maze #board span,#maze #insect{z-index:2}
+#insect{width:max(44px,11%)}
+#insect img{display:block;width:100%;pointer-events:none;user-select:none}
+#maze #directions{display:grid;grid-template-columns:repeat(3,58px);grid-template-areas:". up ." "left down right";gap:8px;justify-content:start;margin:8px 0}
+#maze #directions button{width:58px;height:52px;padding:0;font:400 24px/1 var(--font-display);background:var(--crimson);color:var(--white);box-shadow:var(--button-crimson-sm)}
+#maze #directions [data-dir=Up]{grid-area:up}
+#maze #directions [data-dir=Left]{grid-area:left}
+#maze #directions [data-dir=Down]{grid-area:down}
+#maze #directions [data-dir=Right]{grid-area:right}
+#maze #directions [aria-disabled=true]{background:var(--sand);color:var(--bark-soft);box-shadow:none}
+#maze #maze-status{text-align:left;margin:10px 0}
+
+/* ---------- Housing flaps: "Which Chimney Is a Home?" ----------
+   Visual base: the full flattened artwork/Which Habitat Is a Home_ Game Panel.png (1779x884), unchanged.
+   Each <article> is placed exactly over a painted flap (incl. hinges and shadow; y 268-794;
+   x 80-618 / 620-1154 / 1156-1700). Its transparent button is the hotspot; the swinging leaf (.cover)
+   is that same region of the panel, so the closed state is pixel-identical to the art.
+   Open: a ground-coloured mask hides the painted flap and the supplied B04 reveal sits on it, scaled
+   uniformly to the flap's width (hinge edge to right edge) and centred on the flap. */
+#housing .flap-board{
+  position:relative;display:block;padding:0;margin:6px auto 52px;
+  width:100%;max-width:min(100%,calc((100dvh - 380px) * 2.0124));aspect-ratio:1779/884;
+  border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;
+}
+#housing .flap-board>.panel-art{display:block;width:100%;height:100%;user-select:none;pointer-events:none}
+#housing .flap-board article{
+  position:absolute;top:30.317%;height:59.502%;padding:0;
+  border:0;border-radius:0;background:none;box-shadow:none;
+}
+#housing .flap-turbine{left:4.497%;width:30.242%}
+#housing .flap-chimney{left:34.851%;width:30.017%}
+#housing .flap-mesh{left:64.980%;width:30.579%}
+#housing .inside{position:absolute;inset:0;z-index:1;pointer-events:none}
+/* Covers only this flap's painted region, in the panel's own ground colour (#fdd171). */
+#housing .inside::before{content:"";position:absolute;inset:0;background:#fdd171}
+#housing .inside img{position:absolute;max-width:none;height:auto;user-select:none}
+#housing .flap-turbine .inside img{left:-8.222%;top:-8.705%;width:112.374%}
+#housing .flap-chimney .inside img{left:-5.270%;top:-7.501%;width:110.844%}
+#housing .flap-mesh .inside img{left:-2.760%;top:-8.411%;width:110.567%}
+#housing .flap{z-index:2;padding:0;min-height:0;background:transparent;box-shadow:none;border-radius:6%;color:var(--bark);perspective:1400px}
+#housing .flap::before,#housing .flap::after{content:none}
+#housing .cover{
+  inset:0;padding:0;border-radius:0;box-shadow:none;font-size:0;color:transparent;
+  background-image:url("/artwork/Which%20Habitat%20Is%20a%20Home_%20Game%20Panel.png");background-repeat:no-repeat;
+  transform-origin:left center;
+}
+#housing .flap-turbine .cover{background-size:330.669% 168.061%;background-position:6.446% 74.860%}
+#housing .flap-chimney .cover{background-size:333.146% 168.061%;background-position:49.799% 74.860%}
+#housing .flap-mesh .cover{background-size:327.022% 168.061%;background-position:93.603% 74.860%}
+#housing .flap[aria-expanded=true] .cover{transform:rotateY(-100deg)}
+@media(hover:hover) and (pointer:fine){#housing .flap:hover .cover{filter:brightness(1.04)}}
+#housing .flap:focus-visible{outline:3px solid var(--bark);outline-offset:2px;box-shadow:none}
+/* Status pills sit just below the board, under their flap (the board's bottom edge is 17.11% of a flap's height below it). */
+#housing .grip,#housing .visited{top:calc(117.11% + 10px);bottom:auto}
+#housing .grip{
+  right:4%;padding:8px 14px;border-radius:var(--radius-pill);
+  background:var(--sky);color:var(--white);font:400 16px/1 var(--font-display);box-shadow:var(--button-sky-sm);
+}
+#housing .visited{left:4%;top:calc(117.11% + 14px);padding:4px 10px;border-radius:var(--radius-pill);background:var(--cream);color:var(--sky-deep);font:800 13px/1.2 var(--font-body);box-shadow:var(--ledge-sm)}
+#housing .visited:empty{display:none}
+@media(max-width:700px){
+  #housing .flap-board{margin-bottom:64px}
+  #housing .grip{right:auto;left:50%;transform:translateX(-50%);padding:6px 10px;font-size:13px;white-space:nowrap}
+  #housing .visited{left:50%;transform:translateX(-50%);top:calc(117.11% + 40px);font-size:11px;padding:2px 8px}
+}
+
+/* ---------- Pull for Insects ---------- */
+.pull-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.pull-head .lead{margin:0 0 8px}
+#pull .pull-stage{
+  position:relative;container-type:inline-size;display:block;
+  width:min(100%,calc((100dvh - 350px) * 1.7778));min-width:min(100%,420px);
+  margin:4px auto 100px;padding:0;border:0;border-radius:0;background:none;overflow:visible;
+}
+#pull .rack::before,#pull .tether::before{content:none}
+.pull-bg{display:block;width:100%;user-select:none}
+#pull .tether{
+  position:absolute;left:calc(var(--at) * 1%);top:42.2%;width:19%;
+  height:calc(57.8% + 96px);margin-left:-9.5%;padding:0;background:none;display:block;border-radius:0;
+}
+#pull .tether .cord{top:0;left:calc(50% - 2px);width:4px;height:34px;background:#a9773f;border-radius:2px}
+#pull .model{
+  position:absolute;top:30px;left:0;right:0;margin-inline:auto;
+  width:min(100%,11cqw);height:auto;aspect-ratio:1;
+}
+#pull .model svg{display:none}
+#pull .model img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+#pull .ready .model{filter:drop-shadow(0 0 6px var(--sunshine))}
+.tether-info{position:absolute;left:0;right:0;bottom:0;display:grid;justify-items:center;gap:3px}
+.tether-info strong{font:400 18px/1 var(--font-display)}
+#pull .tether button{min-width:84px;min-height:var(--tap-min);padding:8px 16px;background:var(--sky);color:var(--white);box-shadow:var(--button-sky-sm)}
+#pull .tether span{min-height:1.3em;color:var(--sky-deep);font:800 13px/1.3 var(--font-body)}
+
+/* ---------- Bird inspection ---------- */
+.bird-grid{grid-template-columns:minmax(0,1fr) minmax(260px,1fr);align-items:center}
+.bird-figure{margin:0;aspect-ratio:1;display:grid;place-items:center;border-radius:var(--radius-panel);background:var(--fp-tint)}
+.bird-figure img{width:92%;height:92%;object-fit:contain;cursor:pointer;user-select:none}
+@media(prefers-reduced-motion:no-preference){
+  .bird-figure img{animation:pose .2s ease-out}
+  .bird-figure img.spread{animation-name:pose-b}
+  @keyframes pose{from{opacity:.4;transform:rotate(-2deg)}}
+  @keyframes pose-b{from{opacity:.4;transform:rotate(2deg)}}
+}
+#bird #bird-pose{margin:10px 0 0;color:var(--bark-soft)}
+
+/* ---------- Information arch ---------- */
+#arch .board-face{
+  margin-top:4px;padding:clamp(22px,3.4vw,40px) clamp(16px,3vw,36px) 26px;
+  background:var(--cream);border:10px solid var(--ember);
+  border-radius:260px 260px 26px 26px / 120px 120px 26px 26px;box-shadow:var(--ledge-xl);
+}
+#arch .board-face h1{font-size:clamp(30px,4vw,44px);color:var(--bark);text-align:center}
+#arch .shared{color:var(--bark-soft)}
+#arch .profiles{gap:16px}
+#arch .profiles article{
+  border:0;border-radius:var(--radius-card);padding:14px 18px;box-shadow:var(--ledge-md);
+  display:grid;grid-template-columns:96px 1fr;column-gap:14px;align-content:start;
+}
+#arch .profiles article>*{grid-column:2}
+#arch .profiles .picture{grid-column:1;grid-row:1 / span 4;width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 5px var(--cream)}
+#arch .profiles article.woodpecker{background:var(--blush)}
+#arch .profiles article.swift{background:var(--sky-tint)}
+#arch .profiles h2{margin:4px 0;font-size:22px}
+#arch .profiles .woodpecker h2{color:var(--crimson)}
+#arch .profiles .swift h2{color:var(--sky)}
+#arch .profiles p{margin:6px 0}
+:is(#arch,#card-detail) .picture.woodpecker{background:var(--butter) url("/artwork/Red-Headed%20Woodpecker%20Portrait-5.png") center/contain no-repeat}
+:is(#arch,#card-detail) .picture.swift{background:var(--sky-pale) url("/artwork/Chimney%20Swift%20in%20Flight-3.png") center/contain no-repeat}
+#arch>h2{margin:24px 0 4px;font-size:26px}
+#arch .pair{gap:16px;max-width:760px;margin:12px 0 8px}
+#arch .pair button{
+  padding:0 0 14px;border-radius:var(--radius-card);background:var(--cream);color:var(--bark);
+  box-shadow:inset 0 0 0 3px var(--sand),var(--ledge-md);text-align:left;
+}
+#arch .pair button:first-child,#arch .pair button:last-child{border:0;border-radius:var(--radius-card)}
+#arch .pair .picture{height:120px;border-radius:var(--radius-card) var(--radius-card) 0 0}
+#arch .pair strong{font:400 20px/1.1 var(--font-display);padding:12px 16px 0}
+#arch .collection{font:800 14px/1.3 var(--font-body);color:var(--bark-soft);padding:4px 16px 0}
+:is(#arch,#card-detail) .qr{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:18px auto 0;
+  padding:12px 20px;border-radius:var(--radius-card);background:var(--leaf);color:var(--white);
+  box-shadow:0 5px 0 #0e5a31;text-align:left;
+}
+:is(#arch,#card-detail) .qr span{border:2px dashed var(--white);padding:10px 8px;border-radius:10px}
+:is(#arch,#card-detail) .qr small{font:800 14px/1.2 var(--font-body)}
+#card-detail{
+  border:0;border-radius:var(--radius-dialog);background:var(--cream);color:var(--bark);
+  box-shadow:var(--ledge-dialog);font:700 16px/1.42 var(--font-body);padding:18px;
+}
+#card-detail::backdrop{background:var(--scrim)}
+#card-detail .paper{border:0;border-radius:var(--radius-card);background:var(--cream);box-shadow:inset 0 0 0 3px var(--sand),var(--ledge-md)}
+#card-detail .paper .picture{height:140px;border-radius:var(--radius-art)}
+#card-detail h2{font:400 26px/1.1 var(--font-display)}
+#card-detail h3{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ember-deep)}
+
+@media(max-width:700px){
+  .closeup{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px);border-radius:var(--radius-card);padding:12px 14px 20px}
+  .closeup>nav{top:-12px}
+  .closeup button{font-size:16px;padding:10px 14px}
+  .station-text h1{font-size:28px}
+  #arch .profiles{grid-template-columns:1fr}
+  #pull .pull-stage{margin-bottom:96px}
+}

@@ -1,0 +1,252 @@
+/* Flight Plan — generated from tokens.json */
+:root, [data-theme="light"] {
+  --ember: #f2542d; /* Signature orange. Threat chips, alert icon tiles, the Respond button and the exhibit arch rim. White text on it is 3.45:1, so only large bold text (Lilita 19px+) goes on Ember. */
+  --ember-deep: #b4381a; /* Ledge under Ember buttons and the white welcome button, the welcome title's drop shadow, and eyebrow text on `cream` (5.64:1). */
+  --crimson: #c8102e; /* Red-headed Woodpecker mission accent: primary buttons, progress segments, titles and selected choices. White text on it 5.88:1; as text on `cream` 5.56:1. */
+  --crimson-deep: #8a0b20; /* Ledge under Crimson buttons. */
+  --blush: #ffe3d6; /* Woodpecker tint: mission card, Did you know box, alert art ground. `crimson` text on it 4.82:1, `bark` 11.0:1. */
+  --sky: #1e4fd8; /* Chimney Swift mission accent: primary buttons, progress, titles, current step, speech bubble text. White text on it 6.63:1; as text on `cream` 6.27:1. */
+  --sky-deep: #12339a; /* Ledge under Sky buttons. */
+  --sky-tint: #dce6ff; /* Swift tint: mission card, steps not yet reached, Did you know box, hero disc. `sky` text on it 5.31:1, `bark` 10.75:1. */
+  --sky-pale: #cfe6ff; /* Ground behind swift choice thumbnails. */
+  --leaf: #17834a; /* Success: result badge and result headline (on `cream` 4.53:1, used at 34px), and the exhibit's conservation band. */
+  --sunshine: #ffd23f; /* Exhibit wall and illustration ground. Never text; `bark` on it 9.3:1. */
+  --butter: #ffe9a8; /* Ground behind woodpecker choice thumbnails. M2's back button uses a near twin, #FFE9B0: use `butter`. */
+  --cream: #fff8e8; /* The surface of every card, sheet, bar and dialog, and the ring around discs and badges. */
+  --sand: #e9d9b8; /* Disabled button ground, with `bark-soft` text (5.69:1). */
+  --track: #eadbc0; /* Progress segments not yet reached. */
+  --bark: #4a2511; /* Ink. Headlines and body on `cream`, `blush`, `sky-tint` and `sunshine`; ground of the hint bubble (with `cream` text, 12.7:1). */
+  --bark-soft: #6b4a33; /* Muted text: helper lines, descriptions, card meta. On `cream` 7.48:1. */
+  --white: #ffffff; /* Text and icons on `crimson`, `sky`, `ember` and `leaf`; ground of the welcome button. */
+  --scrim: rgba(43,26,20,0.45); /* Darkens the scene behind a result dialog. */
+  --ledge-sm: 0 3px 0 rgba(74,37,17,0.18); /* Top bar back button and progress pill. */
+  --ledge-md: 0 5px 0 rgba(74,37,17,0.18); /* Choice cards. */
+  --ledge-lg: 0 6px 0 rgba(74,37,17,0.18); /* Question card. */
+  --ledge-xl: 0 8px 0 rgba(74,37,17,0.18); /* Alert card. */
+  --ledge-dialog: 0 8px 0 rgba(43,26,20,0.3); /* Result dialog over the scrim. */
+  --ledge-bubble: 0 4px 0 rgba(74,37,17,0.2); /* Speech bubble. */
+  --button-crimson: 0 5px 0 #8a0b20; /* Crimson 56px button. */
+  --button-sky: 0 5px 0 #12339a; /* Sky 56px button. */
+  --button-ember: 0 5px 0 #b4381a; /* Ember 56px button. */
+  --button-crimson-sm: 0 4px 0 #8a0b20; /* Crimson 50px card button. */
+  --button-sky-sm: 0 4px 0 #12339a; /* Sky 50px card button. */
+  --button-welcome: 0 6px 0 #b4381a; /* White 62px welcome button; also the hero title's text shadow. */
+}
+:root {
+  --space-3: 3px; /* Gap between a title and the line under it inside cards. */
+  --space-6: 6px; /* Gap between card title and meta; chip padding. */
+  --space-8: 8px; /* Gap in step lists and the top bar. */
+  --space-10: 10px; /* Choice card padding; gap in result dialogs. */
+  --space-12: 12px; /* Gap between stacked cards and between icon and text. */
+  --space-14: 14px; /* Fact box vertical padding; alert card gap; top bar pill side padding. */
+  --space-16: 16px; /* Fact box side padding; gap on the mission picker. */
+  --space-18: 18px; /* Question card side padding. */
+  --space-20: 20px; /* Screen gutter: every card and button sits 20px from the screen edge. */
+  --space-22: 22px; /* Padding inside dialogs, sheets and alert cards. */
+  --space-24: 24px; /* Sheet top padding. */
+  --space-28: 28px; /* Sheet bottom padding. */
+  --space-40: 40px; /* Pinned button distance from the bottom of the screen. */
+  --space-54: 54px; /* Top inset below the status bar: top bar and page headers start here. */
+  --radius-chip: 12px; /* Step number tiles. */
+  --radius-icon: 14px; /* Alert icon tiles. */
+  --radius-tile: 16px; /* Fact box image tile. */
+  --radius-thumb: 18px; /* Choice thumbnails and the hint bubble. */
+  --radius-row: 20px; /* Step list rows. */
+  --radius-box: 22px; /* Did you know box and the top bar pill. */
+  --radius-art: 24px; /* Illustration panels in mission and alert cards. */
+  --radius-card: 26px; /* Question and choice cards. */
+  --radius-button: 28px; /* Primary buttons (half of the 56px height). */
+  --radius-panel: 32px; /* Mission cards. */
+  --radius-dialog: 34px; /* Result dialog and alert card. */
+  --radius-sheet: 36px; /* Top corners of the intro bottom sheet. */
+  --radius-pill: 999px; /* Chips, eyebrows, discs and round buttons. */
+  --tap-min: 44px; /* Smallest tap target: back button, alert icon tiles. */
+  --button-height: 56px; /* Primary button height. */
+  --button-height-sm: 50px; /* Card button height. */
+  --button-height-xl: 62px; /* Welcome button height. */
+  --thumb: 88px; /* Choice thumbnail. */
+  --badge: 34px; /* Selected check badge and step tiles. */
+  --result-badge: 108px; /* Success badge on the result dialog. */
+  --hero-disc: 236px; /* Bird disc on the intro screen. */
+  --topbar-height: 110px; /* Top bar, including the 54px status bar inset. */
+  --screen-width: 393px; /* Design width of the phone screens (iPhone 15). */
+  --screen-height: 852px; /* Design height of the phone screens. */
+  --font-display: "Lilita One", sans-serif;
+  --font-body: Nunito, sans-serif;
+  --text-hero-title: 400 88px/0.92 var(--font-display); /* M1 Flight Plan title: white, `ember-deep` 0 6px 0 text shadow. */
+  --text-result-title: 400 34px/1.05 var(--font-display); /* Result dialog headline (Great home!) in `leaf`. */
+  --text-alert-title: 400 32px/1.05 var(--font-display); /* Threat alert headline in `bark`. */
+  --text-intro-title: 400 27px/1.1 var(--font-display); /* Mission intro sheet title in the mission accent. */
+  --text-page-title: 400 26px/1.1 var(--font-display); /* Title beside the back button (Choose your mission). */
+  --text-card-title: 400 24px/1.1 var(--font-display); /* Mission card bird name in the mission accent. */
+  --text-question: 400 23px/1.1 var(--font-display); /* The question at the top of a choice screen. */
+  --text-button-lg: 400 21px/1 var(--font-display); /* Primary button label (56px button). */
+  --text-option-title: 400 19px/1.1 var(--font-display); /* Choice card title; also the 50px card button and speech bubble. */
+  --text-step-number: 400 18px/1 var(--font-display); /* Number inside a step tile. */
+  --text-fact-title: 400 17px/1.1 var(--font-display); /* Did you know? and fact card titles in the mission accent. */
+  --text-bar-label: 400 15px/1 var(--font-display); /* Top bar label (Challenge 2 of 3) in the mission accent. */
+  --text-lead: 800 18px/1.3 var(--font-body); /* Welcome subtitle (Two birds need your help). */
+  --text-body-strong: 800 16px/1.4 var(--font-body); /* The line under a result headline. */
+  --text-body: 700 15px/1.45 var(--font-body); /* Screen intros and alert bullet rows. */
+  --text-step-label: 800 15px/1.3 var(--font-body); /* Step list labels. */
+  --text-body-intro: 700 14.5px/1.45 var(--font-body); /* Mission intro paragraph in `bark-soft`. */
+  --text-body-sm: 700 14px/1.45 var(--font-body); /* Fact text, question helper lines and hints. */
+  --text-caption: 700 13.5px/1.35 var(--font-body); /* Choice card descriptions in `bark-soft`. */
+  --text-meta: 800 13.5px/1.3 var(--font-body); /* Mission card challenge list (Collect food · Choose a tree · Face a threat). */
+  --text-chip: 800 13px/1 var(--font-body); /* Alert chip label, set in capitals. */
+  --text-eyebrow: 800 12px/1 var(--font-body); /* Eyebrow pill label, set in capitals. */
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 88px;
+  line-height: 0.92;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.result-title {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.alert-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.intro-title {
+  font-family: var(--font-display);
+  font-size: 27px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.card-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.question {
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.button-lg {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.option-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.step-number {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.fact-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.bar-label {
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lead {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.step-label {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.body-intro {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.meta {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.chip {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}

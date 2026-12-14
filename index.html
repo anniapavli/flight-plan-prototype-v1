@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Flight Plan — Exhibition prototype</title>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/components/bundle.css">
+<link rel="stylesheet" href="/src/styles.css">
+<link rel="stylesheet" href="/src/arch.css">
+<link rel="stylesheet" href="/src/mobile.css">
+<link rel="stylesheet" href="/src/exhibit.css">
+</head>
+<body>
+<main id="app">
+<header class="scene-header">
+<h1 class="sr-only">Flight Plan: Different homes. Same need.</h1>
+<p class="sr-only" id="scene-help">Choose a station in the exhibition picture to open it. Press Escape to close an open station.</p>
+<button id="visit-reset" hidden>Restart entire visit</button>
+</header>
+<section class="exhibition scene" id="scene" aria-label="Exhibition overview" aria-describedby="scene-help">
+<div class="scene-art">
+<img class="scene-image" src="/artwork/web%20main%20image.png" alt="" draggable="false">
+<nav class="hotspots" aria-label="Exhibition stations">
+<button class="hotspot" id="open-woodpecker" style="--x:2.39;--y:15.41;--w:26.93;--h:34.54;clip-path:polygon(0 0,100% 0,100% 64%,24.4% 64%,24.4% 100%,0 100%)" aria-label="Inspect the Red-headed Woodpecker" aria-haspopup="dialog"></button>
+<button class="hotspot" id="open-food" style="--x:8.98;--y:38.04;--w:23.94;--h:21.68" aria-label="Open Match the Food" aria-haspopup="dialog"></button>
+<button class="hotspot" id="open-maze" style="--x:7.48;--y:60.79;--w:25.5;--h:28.69" aria-label="Open Guide the Beetle maze" aria-haspopup="dialog"></button>
+<button class="hotspot" id="open-arch" style="--x:33.0;--y:6.38;--w:32.83;--h:63.23" aria-label="Open the information arch: Different homes. Same need." aria-haspopup="dialog"></button>
+<button class="hotspot" id="open-cards" style="--x:36.8;--y:69.61;--w:13.17;--h:25.5" aria-label="Open the take-home fact cards" aria-haspopup="dialog"></button>
+<button class="hotspot qr" id="open-qr" style="--x:51.35;--y:79.7;--w:10.89;--h:14.88" aria-label="Explore more online: open the Flight Plan mobile missions (QR placeholder)"></button>
+<button class="hotspot" id="open-swift" style="--x:66.13;--y:1.91;--w:27.23;--h:35.28" aria-label="Inspect the Chimney Swift" aria-haspopup="dialog"></button>
+<button class="hotspot" id="open-housing" style="--x:66.73;--y:38.26;--w:29.14;--h:21.79" aria-label="Open the chimney housing flaps" aria-haspopup="dialog"></button>
+<button class="hotspot" id="open-pull" style="--x:66.73;--y:61.42;--w:29.14;--h:28.06" aria-label="Open Pull for Insects" aria-haspopup="dialog"></button>
+</nav>
+</div>
+<p class="scene-hint" aria-hidden="true">Tap a station to explore it</p>
+</section>
+<section id="food-match" class="closeup fp-wood" hidden role="dialog" aria-modal="true" aria-labelledby="food-title">
+<nav><button id="back" class="close-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to exhibition</button><button id="reset" class="reset-btn">Reset</button></nav>
+<div class="station-grid">
+<div class="station-art">
+<div class="food-board">
+<img src="/artwork/Match%20the%20Food%20Puzzle%20Board.png" alt="" draggable="false">
+<div id="slots" role="list" aria-label="Assembled foods"></div>
+</div>
+<div id="puzzle" aria-label="Loose food halves" role="group"></div>
+</div>
+<div class="station-text">
+<p class="eyebrow">Woodpecker tree · Red-headed Woodpecker</p>
+<h1 id="food-title">Match the Food</h1>
+<p class="lead">Drag a half onto the half that completes it, or select two halves with a tap, click or Enter. Finished foods appear on the board.</p>
+<div id="feedback" role="status"></div>
+<div id="summary" role="status" hidden>Red-headed Woodpeckers eat both insects and plant foods, including fruits and nuts.</div>
+<ul id="facts"></ul>
+</div>
+</div>
+</section>
+<section id="maze" class="closeup fp-wood" hidden role="dialog" aria-modal="true" aria-labelledby="maze-title">
+<nav><button id="maze-back" class="close-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to exhibition</button><button id="maze-reset" class="reset-btn">Reset</button></nav>
+<div class="station-grid">
+<div class="station-art">
+<div class="maze-frame">
+<!-- Supplied board with its painted single path removed (scripts/derive-maze-board.py); the playable grooves below are drawn from the tested maze graph. -->
+<img src="/artwork/derived/maze-board-clean.png" alt="" draggable="false">
+<div class="maze-inner">
+<div id="board">
+<svg viewBox="0 0 580 420" aria-label="Raised wooden maze with two branching dead ends" role="img">
+<g fill="none" stroke-linecap="round">
+<defs><path id="grooves"/><pattern id="nest-art" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="/artwork/derived/maze-nest.png" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern></defs>
+<use href="#grooves" id="lip"/>
+<use href="#grooves" id="rim"/>
+<use href="#grooves" id="wall-shade"/>
+<use href="#grooves" id="floor"/>
+</g>
+<circle id="origin" r="25" fill="#fff8e8" stroke="#af5a06" stroke-width="4"/>
+<circle id="nest" r="44" fill="url(#nest-art)"/>
+</svg>
+<span class="start-label">Start</span><span class="nest-label">Nesting cavity</span>
+<div id="insect" role="img" aria-label="Movable beetle">
+<img src="/artwork/B03_M03_maze-beetle.png" alt="" draggable="false">
+</div>
+</div>
+</div>
+<img class="maze-leaves" src="/artwork/derived/maze-leaves-front.png" alt="" draggable="false">
+</div>
+</div>
+<div class="station-text">
+<p class="eyebrow">Woodpecker tree · Red-headed Woodpecker</p>
+<h1 id="maze-title">Guide the Beetle</h1>
+<p class="lead">Drag the beetle along the grooves to the nesting cavity, or use the arrow buttons or arrow keys. It cannot cross the walls.</p>
+<div id="maze-status" role="status"></div>
+<div id="directions" role="group" aria-label="Move to the next turn or junction">
+<button data-dir="Left" aria-label="Move left">←</button>
+<button data-dir="Up" aria-label="Move up">↑</button>
+<button data-dir="Down" aria-label="Move down">↓</button>
+<button data-dir="Right" aria-label="Move right">→</button>
+</div>
+<article id="maze-card" hidden>
+<h2>Red-headed Woodpecker</h2>
+This woodpecker catches insects for food and digs nesting cavities in dead trees or dead limbs. Keeping standing dead trees where safe helps protect nesting sites.
+<button data-earned="woodpecker">View collected fact card</button>
+</article>
+</div>
+</div>
+</section>
+<section id="housing" class="closeup fp-swift" hidden role="dialog" aria-modal="true" aria-labelledby="housing-title">
+  <nav><button id="housing-back" class="close-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to exhibition</button><button id="housing-reset" class="reset-btn">Reset</button></nav>
+  <p class="eyebrow">Chimney · Chimney Swift</p>
+  <h1 id="housing-title">Which Chimney Is a Home?</h1>
+  <p class="lead">Lift each flap to see if a Chimney Swift could nest there. Open them in any order and explore all three.</p>
+  <!-- Visual base: the full supplied artwork/Which Habitat Is a Home_ Game Panel.png. Transparent flap hotspots sit over its painted flaps; reveals are the supplied B04 cards. -->
+  <div class="flap-board">
+    <img class="panel-art" src="/artwork/Which%20Habitat%20Is%20a%20Home_%20Game%20Panel.png" alt="" draggable="false">
+    <article class="flap-turbine">
+      <h2 class="sr-only">Turbine roof vent</h2>
+      <div id="turbine-info" class="inside">
+        <img src="/artwork/B04_H03_turbine-vent-reveal.png" draggable="false" alt="Turbine roof vent. Not a Home! Roof vents are too open and exposed, so they aren't safe for nesting.">
+      </div>
+    </article>
+    <article class="flap-chimney">
+      <h2 class="sr-only">Open brick chimney</h2>
+      <div id="chimney-info" class="inside">
+        <img src="/artwork/B04_H05_open-chimney-reveal.png" draggable="false" alt="Open brick chimney with a swift on its nest. A Home! Chimneys can be a great nesting spot for swifts, giving them a dark, sheltered space to raise their young.">
+      </div>
+    </article>
+    <article class="flap-mesh">
+      <h2 class="sr-only">Mesh-covered vent</h2>
+      <div id="mesh-info" class="inside">
+        <img src="/artwork/B04_H07_mesh-covered-vent-reveal.png" draggable="false" alt="Mesh-covered vent. Not a Home! Structures like this are usually too closed off and don't have the right space for swifts to nest.">
+      </div>
+    </article>
+  </div>
+  <div role="status"><p id="housing-summary" hidden>You explored all three. Open brick chimneys can give Chimney Swifts a dark, sheltered place to nest, while covered or capped vents keep them out. Protecting suitable chimneys helps keep these birds in our skies.</p></div>
+</section>
+<section id="pull" class="closeup fp-swift" hidden role="dialog" aria-modal="true" aria-labelledby="pull-title">
+  <nav><button id="pull-back" class="close-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to exhibition</button><button id="pull-reset" class="reset-btn">Reset</button></nav>
+  <div class="pull-head">
+  <h1 id="pull-title" class="sr-only">Pull for Insects</h1>
+  <p class="eyebrow">Chimney · Chimney Swift</p>
+  <p id="pull-guide" class="lead">Drag each insect down and let go, or use its Pull button. In the wild, Chimney Swifts catch insects in midair.</p>
+  </div>
+  <div class="pull-stage rack">
+    <img class="pull-bg" src="/artwork/B05_I01_pull-insects-background.png" alt="" draggable="false">
+    <div class="tether" style="--at:34.9" data-fact="Chimney Swifts spend much of their active time in the air, where they find flying insects.">
+      <div class="model" role="img" aria-label="Hanging moth" aria-describedby="pull-guide"><img src="/artwork/B05_I02_moth.png" alt="" draggable="false">
+        <!-- Hidden source reused by the mobile Swift mission (src/swift.js). Not shown here. -->
+        <svg viewBox="0 0 96 80" aria-hidden="true">
+          <path d="M48 28Q39 11 29 13M48 28Q57 11 67 13" fill="none"/>
+          <path fill="#d7a264" d="M48 31Q8 3 4 42L17 44Q12 66 35 63L48 51L61 63Q84 66 79 44L92 42Q88 3 48 31Z"/>
+          <path d="M17 44L40 37M79 44L56 37" fill="none"/>
+          <ellipse cx="48" cy="41" rx="6" ry="19"/>
+        </svg></div>
+      <div class="tether-info"><strong>Moth</strong><button>Pull</button><span></span></div>
+    </div>
+    <div class="tether" style="--at:54.3" data-fact="A Chimney Swift can catch food without landing. It opens its wide mouth to scoop up insects as it flies.">
+      <div class="model" role="img" aria-label="Hanging fly" aria-describedby="pull-guide"><img src="/artwork/B05_I03_fly.png" alt="" draggable="false">
+        <!-- Hidden source reused by the mobile Swift mission (src/swift.js). Not shown here. -->
+        <svg viewBox="0 0 96 80" aria-hidden="true">
+          <path fill="#c3e5e0" d="M48 30C3 0 -15 33 42 34C-10 39 1 63 48 39C95 63 106 39 54 34C111 33 93 0 48 30Z"/>
+          <path d="M44 22H52L49 74H47Z"/>
+          <circle cx="48" cy="17" r="7"/>
+        </svg></div>
+      <div class="tether-info"><strong>Fly</strong><button>Pull</button><span></span></div>
+    </div>
+    <div class="tether" style="--at:73.7" data-fact="When there are fewer flying insects, Chimney Swifts have less food available in the air.">
+      <div class="model" role="img" aria-label="Hanging gnat" aria-describedby="pull-guide"><img src="/artwork/B05_I04_gnat.png" alt="" draggable="false">
+        <!-- Hidden source reused by the mobile Swift mission (src/swift.js). Not shown here. -->
+        <svg viewBox="0 0 96 80" aria-hidden="true">
+          <path fill="none" d="M48 30L62 5M48 34L22 28L8 49M48 34L74 28L88 49M48 38L26 44L15 68M48 38L70 44L81 68M48 42L36 54L32 75M48 42L60 54L64 75"/>
+          <path fill="#d7d5ef" d="M48 35C-6 -9 0 40 48 35C96 40 102 -9 48 35Z"/>
+          <ellipse cx="48" cy="47" rx="4" ry="20"/><circle cx="48" cy="26" r="6"/>
+        </svg></div>
+      <div class="tether-info"><strong>Gnat</strong><button>Pull</button><span></span></div>
+    </div>
+  </div>
+  <div role="status" class="pull-result">
+    <p id="pull-fact"></p>
+    <article id="pull-card" hidden>
+      <h2>Chimney Swift</h2>
+      Chimney Swifts catch flying insects while in flight. Protecting insect populations helps ensure they have enough food to survive.
+    <button data-earned="swift">View collected fact card</button>
+</article>
+  </div>
+</section>
+<section id="bird" class="closeup" hidden role="dialog" aria-modal="true" aria-labelledby="bird-title">
+  <nav><button id="bird-back" class="close-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to exhibition</button></nav>
+  <div class="station-grid bird-grid">
+    <figure class="bird-figure"><img id="bird-art" alt="" draggable="false"></figure>
+    <div class="station-text">
+      <p class="eyebrow" id="bird-eyebrow"></p>
+      <h1 id="bird-title"></h1>
+      <p id="bird-habitat"></p>
+      <p id="bird-food"></p>
+      <button id="bird-wings" class="reset-btn" aria-pressed="false" aria-describedby="bird-pose"></button>
+      <p id="bird-pose" role="status"></p>
+    </div>
+  </div>
+</section>
+<template id="landscape"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 108" preserveAspectRatio="none">
+  <!-- A single horizon spans the two card fronts. -->
+  <path fill="#a5c1ad" d="M0 70Q90 32 240 80T520 65T720 76V108H0Z"/>
+  <path fill="#597667" d="M0 95Q190 64 328 88T720 80V108H0Z"/>
+  <path stroke="#745941" stroke-width="22" d="M140 108V0M140 47L106 18"/>
+  <ellipse cx="140" cy="66" rx="8" ry="13" fill="#32291f"/>
+  <path fill="#273c37" d="M159 84Q156 40 181 35Q202 58 176 76L165 100Z"/>
+  <path fill="white" d="M161 54L178 46L175 66L161 75Z"/>
+  <path fill="#273c37" d="M172 27L142 32L170 37Z"/>
+  <circle cx="179" cy="32" r="14" fill="#a73a32"/>
+  <circle cx="173" cy="29" r="2"/>
+  <path fill="#ae795e" d="M544 108V58H595V108ZM537 48H602V61H537Z"/>
+  <path stroke="#775241" stroke-width="2" d="M544 71H595M544 86H595M560 71V86M579 86V108"/>
+  <path fill="#273c37" d="M453 49Q488 22 504 31Q541 6 567 12L521 36L537 44L512 43L492 55L498 42Z"/>
+</svg>
+</template>
+<section id="arch" class="closeup" hidden role="dialog" aria-modal="true" aria-labelledby="arch-title">
+  <nav><button id="arch-back" class="close-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to exhibition</button><button id="find-cards" class="reset-btn">Go to fact cards</button></nav>
+  <div class="board-face">
+    <p class="eyebrow">Flight Plan · Information arch</p>
+    <h1 id="arch-title">Different homes. Same need.</h1>
+    <p class="shared">Although these birds live in different habitats, both depend on safe nesting spaces, sufficient food, and actions people can take to protect them.</p>
+    <div class="profiles"></div>
+    <button class="qr" aria-label="Explore more online! Open Flight Plan mobile mission selection">
+      <span aria-hidden="true">QR</span><strong>Explore more online!</strong>
+      <small>QR placeholder · Tap here</small>
+    </button>
+  </div>
+  <h2>Take-home fact cards</h2>
+  <p>Open either card to see both sides. Collected cards stay here for this visit.</p>
+  <div class="pair"></div>
+</section>
+<dialog id="card-detail" aria-labelledby="card-name">
+  <button id="close-card" autofocus>← Back to information arch</button>
+  <div class="paper">
+    <div class="picture"></div>
+    <h2 id="card-name"></h2>
+    <div id="card-side" aria-live="polite" aria-atomic="true"></div>
+    <button id="flip" aria-controls="card-side"></button>
+  </div>
+  <button class="qr" aria-label="Explore more online! Open Flight Plan mobile mission selection">
+    <span aria-hidden="true">QR</span><strong>Explore more online!</strong>
+    <small>QR placeholder · Tap here</small>
+  </button>
+</dialog>
+<section id="handoff" hidden role="status">Opening Flight Plan on your phone…</section>
+<section id="mobile" hidden aria-label="Flight Plan mobile experience">
+  <div class="phone">
+    <div id="selection" class="m-select">
+      <div class="m-select__head">
+        <span class="fp-eyebrow">From the exhibit to your phone</span>
+        <h1 tabindex="-1">Choose your mission</h1>
+        <p>Pick a bird to help. Each mission has three challenges.</p>
+      </div>
+      <div id="missions"></div>
+    </div>
+    <section id="mission" hidden>
+      <div id="wood" class="m-mission">
+        <img class="m-bg" id="w-bg" alt="" draggable="false">
+        <div class="fp-topbar m-topbar">
+          <button id="w-back" class="fp-icon-btn" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="fp-progress"><span class="fp-progress__label" id="w-progress"></span><div class="fp-progress__segs" id="w-segs" role="img"><span class="fp-progress__seg"></span><span class="fp-progress__seg"></span><span class="fp-progress__seg"></span></div></div>
+          <button id="w-read" class="fp-icon-btn m-tool" aria-label="Read aloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="m-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+          <button id="w-restart" class="fp-icon-btn m-tool" aria-label="Restart mission"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M5 4.5V9h4.5"/></svg></button>
+        </div>
+        <div class="fp-question m-question"><h1 tabindex="-1" class="fp-question__title"></h1><p class="fp-question__help" id="w-help"></p></div>
+        <div id="w-scene"></div>
+        <p id="w-feedback" role="status"></p>
+        <div class="m-result-layer" id="w-result" hidden>
+          <div class="fp-scrim"></div>
+          <div class="fp-result" role="dialog" aria-modal="false" aria-labelledby="w-result-title">
+            <div class="fp-result__badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></div>
+            <h2 class="fp-result__title" id="w-result-title"></h2>
+            <div class="fp-fact" id="w-fact"><div class="fp-fact__img"><img alt=""></div><div><p class="fp-fact__title">Did you know?</p><p class="fp-fact__text"></p></div></div>
+            <div class="fp-result__action" id="w-result-action"></div>
+          </div>
+        </div>
+        <strong id="overall" hidden>Flight Plan complete! You’ve completed both bird missions.</strong>
+        <div class="m-actions" id="w-actions"><button id="w-next" class="fp-btn"></button></div>
+      </div>
+      <button id="choose-again" class="m-link">Back to mission selection</button>
+    </section>
+    <button id="return-physical" class="m-link">Return to exhibition</button>
+  </div>
+</section>
+</main>
+<script type="module" src="/src/exhibit.js"></script>
+<script type="module" src="/src/arch.js"></script>
+<script type="module" src="/src/pull.js"></script>
+<script type="module" src="/src/housing.js"></script>
+<script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/maze.js"></script></body></html>

@@ -1,0 +1,45 @@
+#open-arch,#flip,.qr{
+  color:white;background:#244d40;border-color:#244d40;
+}
+@media(hover:hover) and (pointer:fine){#open-arch:hover,#flip:hover,.qr:hover{background:#346b59}}
+.station:nth-child(2){border-radius:50% 50% 18px 18px / 20% 20% 18px 18px}
+#arch{max-width:1050px;margin:auto;line-height:1.5}
+.board-face{
+  margin-top:18px;background:#edf2ee;border:2px solid #9baea5;
+  border-radius:100px 100px 12px 12px;padding:clamp(20px,4vw,48px);
+}
+.board-face>.eyebrow,.board-face h1,.shared{text-align:center}
+.board-face h1{font-size:clamp(1.75rem,4vw,3rem);line-height:1.15}
+.shared{max-width:66ch;margin:16px auto 24px}
+.profiles,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.profiles article{border-top:2px solid #91a79b}
+.profiles h2{margin:12px 0}
+.profiles p{margin:10px 0}
+.qr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 12px;margin:16px auto 0;text-align:left}
+.qr span{grid-row:span 2;padding:10px 6px;border:2px dashed white;font-weight:bold}
+.qr small{font-size:1rem}
+.pair{gap:0;max-width:760px;margin:auto}
+.pair button{padding:0 0 16px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;background:#fffaf0}
+.pair button:first-child{border-radius:12px 0 0 12px;border-right:0}
+.pair button:last-child{border-radius:0 12px 12px 0}
+@media(hover:hover) and (pointer:fine){.pair button:hover{background:#edf2ee}}
+.pair strong,.collection{padding:10px 8px 0;overflow-wrap:anywhere}
+.collection{color:#38574d}
+.picture{
+  display:block;height:108px;background-color:#dcebe6;
+  overflow:hidden;
+}
+.picture svg{display:block;width:200%;height:100%}
+.picture.swift svg{transform:translateX(-50%)}
+#card-detail{width:min(460px,94vw);border:2px solid #596e66;border-radius:14px;color:inherit;padding:16px;line-height:1.45}
+#card-detail::backdrop{background:#122c27a8}
+.paper{margin-top:14px;border:1px solid #afbaa9;background:#fffaf0;padding:14px;border-radius:10px}
+.paper h2,.paper h3,.paper p{margin:10px 0}
+.paper h3{font-size:1rem;color:#45685b}
+[data-earned]{display:block;margin-top:12px}
+/* Phone shell and mission picker: see src/mobile.css. */
+@media(max-width:700px){
+  .profiles{grid-template-columns:1fr;gap:12px}
+  .board-face{border-radius:42px 42px 12px 12px}
+}
+
